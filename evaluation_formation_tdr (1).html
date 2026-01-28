@@ -1,0 +1,713 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluation Formation TDR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 30px 0 20px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .question-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .satisfaction-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .scale-option {
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .scale-option input[type="radio"] {
+            display: block;
+            margin: 0 auto 5px auto;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .scale-option label {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .score-display {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .score-display h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .score-text {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .satisfaction-scale {
+                flex-direction: column;
+            }
+            
+            .scale-option {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .scale-option input {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 ÉVALUATION DE LA FORMATION</h1>
+            <p>Module 2 - Élaboration des Termes de Référence (TDR)</p>
+        </div>
+
+        <div class="form-section">
+            <div class="info-box">
+                <h3>📌 Instructions</h3>
+                <p>Ce formulaire comporte deux parties :</p>
+                <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Partie 1 :</strong> Test d'assimilation (10 questions à choix multiples)</li>
+                    <li><strong>Partie 2 :</strong> Enquête de satisfaction (6 questions)</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Durée estimée :</strong> 10-15 minutes</p>
+            </div>
+
+            <form id="evaluationForm">
+                <!-- INFORMATIONS PERSONNELLES -->
+                <div class="section-title">👤 INFORMATIONS PERSONNELLES</div>
+
+                <div class="form-group">
+                    <label>Nom et Prénoms <span class="required">*</span></label>
+                    <input type="text" name="nom" required placeholder="Entrez votre nom complet">
+                </div>
+
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" required placeholder="exemple@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Structure/Organisation <span class="required">*</span></label>
+                    <input type="text" name="structure" required placeholder="Nom de votre structure">
+                </div>
+
+                <div class="form-group">
+                    <label>Fonction <span class="required">*</span></label>
+                    <select name="fonction" required>
+                        <option value="">Sélectionnez votre fonction</option>
+                        <option value="Conseiller en Alphabétisation">Conseiller en Alphabétisation</option>
+                        <option value="Superviseur">Superviseur</option>
+                        <option value="Formateur">Formateur</option>
+                        <option value="Coordonnateur">Coordonnateur</option>
+                        <option value="Animateur">Animateur</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <!-- PARTIE 1: TEST D'ASSIMILATION -->
+                <div class="section-title">📝 PARTIE 1 : TEST D'ASSIMILATION (10 points)</div>
+
+                <!-- Question 1 -->
+                <div class="question-box">
+                    <div class="question-text">1. Les TDR (Termes de Référence) sont un document qui définit précisément le cadre, les objectifs et les modalités d'exécution d'une mission.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q1_vrai" name="q1" value="Vrai" required>
+                            <label for="q1_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q1_faux" name="q1" value="Faux">
+                            <label for="q1_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-box">
+                    <div class="question-text">2. Le Contexte et Justification doit obligatoirement inclure des données chiffrées et des références officielles (arrêtés, décrets).</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q2_vrai" name="q2" value="Vrai" required>
+                            <label for="q2_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q2_faux" name="q2" value="Faux">
+                            <label for="q2_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-box">
+                    <div class="question-text">3. Les objectifs spécifiques doivent être formulés selon l'approche SMART (Spécifique, Mesurable, Atteignable, Réaliste, Temporellement défini).</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q3_vrai" name="q3" value="Vrai" required>
+                            <label for="q3_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q3_faux" name="q3" value="Faux">
+                            <label for="q3_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-box">
+                    <div class="question-text">4. Un "Résultat attendu" et un "Livrable" sont exactement la même chose dans un TDR.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q4_vrai" name="q4" value="Vrai" required>
+                            <label for="q4_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q4_faux" name="q4" value="Faux">
+                            <label for="q4_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-box">
+                    <div class="question-text">5. Les résultats attendus doivent être formulés de manière exécutoire, indiquant ce qui SERA accompli à la fin de la mission.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q5_vrai" name="q5" value="Vrai" required>
+                            <label for="q5_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q5_faux" name="q5" value="Faux">
+                            <label for="q5_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-box">
+                    <div class="question-text">6. Un chronogramme détaillé avec dates précises renforce la redevabilité et facilite le suivi de la mission.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q6_vrai" name="q6" value="Vrai" required>
+                            <label for="q6_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q6_faux" name="q6" value="Faux">
+                            <label for="q6_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-box">
+                    <div class="question-text">7. La section "Parties prenantes" doit identifier clairement les acteurs, leurs rôles et responsabilités respectives.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q7_vrai" name="q7" value="Vrai" required>
+                            <label for="q7_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q7_faux" name="q7" value="Faux">
+                            <label for="q7_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-box">
+                    <div class="question-text">8. Le budget dans un TDR doit être détaillé par rubrique avec une justification des coûts.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q8_vrai" name="q8" value="Vrai" required>
+                            <label for="q8_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q8_faux" name="q8" value="Faux">
+                            <label for="q8_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-box">
+                    <div class="question-text">9. Un TDR mal formulé peut conduire à des produits techniquement corrects mais inadaptés et inefficaces sur le terrain.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q9_vrai" name="q9" value="Vrai" required>
+                            <label for="q9_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q9_faux" name="q9" value="Faux">
+                            <label for="q9_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-box">
+                    <div class="question-text">10. La méthodologie dans un TDR doit décrire concrètement COMMENT les activités seront réalisées.</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="q10_vrai" name="q10" value="Vrai" required>
+                            <label for="q10_vrai">✓ Vrai</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="q10_faux" name="q10" value="Faux">
+                            <label for="q10_faux">✗ Faux</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARTIE 2: ENQUÊTE DE SATISFACTION -->
+                <div class="section-title">😊 PARTIE 2 : ENQUÊTE DE SATISFACTION</div>
+
+                <!-- Question Satisfaction 1 -->
+                <div class="question-box">
+                    <div class="question-text">1. Comment évaluez-vous la clarté du contenu de la formation ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s1_1" name="sat1" value="1" required>
+                            <label for="s1_1">1<br>Très faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s1_2" name="sat1" value="2">
+                            <label for="s1_2">2<br>Faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s1_3" name="sat1" value="3">
+                            <label for="s1_3">3<br>Moyen</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s1_4" name="sat1" value="4">
+                            <label for="s1_4">4<br>Bon</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s1_5" name="sat1" value="5">
+                            <label for="s1_5">5<br>Excellent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Satisfaction 2 -->
+                <div class="question-box">
+                    <div class="question-text">2. Comment évaluez-vous la pertinence des exercices pratiques proposés ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s2_1" name="sat2" value="1" required>
+                            <label for="s2_1">1<br>Très faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s2_2" name="sat2" value="2">
+                            <label for="s2_2">2<br>Faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s2_3" name="sat2" value="3">
+                            <label for="s2_3">3<br>Moyen</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s2_4" name="sat2" value="4">
+                            <label for="s2_4">4<br>Bon</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s2_5" name="sat2" value="5">
+                            <label for="s2_5">5<br>Excellent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Satisfaction 3 -->
+                <div class="question-box">
+                    <div class="question-text">3. Comment évaluez-vous la qualité des supports de formation (slides, corrigés) ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s3_1" name="sat3" value="1" required>
+                            <label for="s3_1">1<br>Très faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s3_2" name="sat3" value="2">
+                            <label for="s3_2">2<br>Faible</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s3_3" name="sat3" value="3">
+                            <label for="s3_3">3<br>Moyen</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s3_4" name="sat3" value="4">
+                            <label for="s3_4">4<br>Bon</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s3_5" name="sat3" value="5">
+                            <label for="s3_5">5<br>Excellent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Satisfaction 4 -->
+                <div class="question-box">
+                    <div class="question-text">4. Êtes-vous satisfait(e) de votre niveau de compréhension des TDR après cette formation ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s4_1" name="sat4" value="1" required>
+                            <label for="s4_1">1<br>Pas du tout</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s4_2" name="sat4" value="2">
+                            <label for="s4_2">2<br>Peu satisfait</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s4_3" name="sat4" value="3">
+                            <label for="s4_3">3<br>Moyennement</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s4_4" name="sat4" value="4">
+                            <label for="s4_4">4<br>Satisfait</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s4_5" name="sat4" value="5">
+                            <label for="s4_5">5<br>Très satisfait</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Satisfaction 5 -->
+                <div class="question-box">
+                    <div class="question-text">5. Recommanderiez-vous cette formation à vos collègues ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s5_1" name="sat5" value="1" required>
+                            <label for="s5_1">1<br>Pas du tout</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s5_2" name="sat5" value="2">
+                            <label for="s5_2">2<br>Peu probable</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s5_3" name="sat5" value="3">
+                            <label for="s5_3">3<br>Peut-être</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s5_4" name="sat5" value="4">
+                            <label for="s5_4">4<br>Probablement</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s5_5" name="sat5" value="5">
+                            <label for="s5_5">5<br>Certainement</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Satisfaction 6 -->
+                <div class="question-box">
+                    <div class="question-text">6. Comment évaluez-vous globalement cette formation ?</div>
+                    <div class="satisfaction-scale">
+                        <div class="scale-option">
+                            <input type="radio" id="s6_1" name="sat6" value="1" required>
+                            <label for="s6_1">1<br>Très mauvaise</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s6_2" name="sat6" value="2">
+                            <label for="s6_2">2<br>Mauvaise</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s6_3" name="sat6" value="3">
+                            <label for="s6_3">3<br>Moyenne</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s6_4" name="sat6" value="4">
+                            <label for="s6_4">4<br>Bonne</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="s6_5" name="sat6" value="5">
+                            <label for="s6_5">5<br>Excellente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commentaires -->
+                <div class="form-group" style="margin-top: 30px;">
+                    <label>💬 Commentaires et suggestions (optionnel)</label>
+                    <textarea name="commentaires" placeholder="Partagez vos observations, suggestions d'amélioration ou tout autre commentaire..."></textarea>
+                </div>
+
+                <!-- Bouton de soumission -->
+                <button type="submit" class="submit-btn">📤 SOUMETTRE L'ÉVALUATION</button>
+
+                <!-- Messages de retour -->
+                <div class="score-display" id="scoreDisplay"></div>
+                <div class="success-message" id="successMessage">
+                    ✅ Merci ! Votre évaluation a été enregistrée avec succès.
+                </div>
+                <div class="error-message" id="errorMessage">
+                    ❌ Une erreur s'est produite. Veuillez réessayer.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Réponses correctes pour le test
+        const correctAnswers = {
+            q1: 'Vrai',
+            q2: 'Vrai',
+            q3: 'Vrai',
+            q4: 'Faux',
+            q5: 'Vrai',
+            q6: 'Vrai',
+            q7: 'Vrai',
+            q8: 'Vrai',
+            q9: 'Vrai',
+            q10: 'Vrai'
+        };
+
+        // URL du Google Apps Script Web App (à remplacer)
+       https://script.google.com/macros/s/AKfycbwJKZyzUYW0xN_Xqgw1jAd41BwlhhLG6mKyjgWlN_gHfnaxHf8WVGcEfOX6z0ApMomitQ/exec
+
+        document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Calculer le score du test
+            let score = 0;
+            for (let question in correctAnswers) {
+                const selectedAnswer = document.querySelector(`input[name="${question}"]:checked`);
+                if (selectedAnswer && selectedAnswer.value === correctAnswers[question]) {
+                    score++;
+                }
+            }
+            
+            // Afficher le score
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <h3>📊 Votre score au
